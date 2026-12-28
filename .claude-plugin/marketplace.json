@@ -1,0 +1,14 @@
+{
+  "name": "aerag",
+  "description": "The AERAG plugin for Claude Code.",
+  "owner": {
+    "name": "Aerag Solutions UG (haftungsbeschränkt) i.G."
+  },
+  "plugins": [
+    {
+      "name": "aerag",
+      "source": "./",
+      "description": "Company memory for Claude Code. Finds matching passages from your organisation's knowledge for every message and, after you agree, saves your conversations to your private area in AERAG."
+    }
+  ]
+}

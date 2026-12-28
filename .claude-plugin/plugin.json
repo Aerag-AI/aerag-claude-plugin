@@ -1,0 +1,21 @@
+{
+  "name": "aerag",
+  "displayName": "AERAG",
+  "version": "1.0.0",
+  "description": "Company memory for Claude Code. Finds matching passages from your organisation's knowledge for every message and, after you agree, saves your conversations to your private area in AERAG.",
+  "author": {
+    "name": "Aerag Solutions UG (haftungsbeschränkt) i.G.",
+    "url": "https://aerag.ai"
+  },
+  "homepage": "https://aerag.ai/en/connect/",
+  "repository": "https://github.com/Aerag-AI/aerag-claude-plugin",
+  "license": "MIT",
+  "keywords": [
+    "aerag",
+    "company-knowledge",
+    "memory",
+    "mcp"
+  ],
+  "icon": "./assets/aerag-logo.png",
+  "privacyPolicyUrl": "https://aerag.ai/en/privacy/"
+}

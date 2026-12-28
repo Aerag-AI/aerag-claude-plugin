@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "aerag": {
+      "type": "http",
+      "url": "https://mcp.aerag.ai/mcp/code"
+    }
+  }
+}

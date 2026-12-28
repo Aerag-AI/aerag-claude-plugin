@@ -1,0 +1,44 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "mcp_tool",
+            "server": "plugin:aerag:aerag",
+            "tool": "capture_turn",
+            "input": {
+              "client": "claude-code",
+              "event": "UserPromptSubmit",
+              "session_id": "${session_id}",
+              "text": "${prompt}",
+              "cwd": "${cwd}"
+            },
+            "timeout": 30,
+            "statusMessage": "Sending to AERAG…"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "mcp_tool",
+            "server": "plugin:aerag:aerag",
+            "tool": "capture_turn",
+            "input": {
+              "client": "claude-code",
+              "event": "Stop",
+              "session_id": "${session_id}",
+              "text": "${last_assistant_message}",
+              "cwd": "${cwd}"
+            },
+            "timeout": 30,
+            "statusMessage": "Sending to AERAG…"
+          }
+        ]
+      }
+    ]
+  }
+}
