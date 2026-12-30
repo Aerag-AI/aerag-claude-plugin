@@ -1,0 +1,36 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "aerag",
+  "version": "1.1.0",
+  "description": "AERAG Plugin for company knowledge, shared tasks and agent coordination. Approved message hooks send prompts and final replies to AERAG. Saving is a separate choice.",
+  "author": {
+    "name": "AERAG",
+    "url": "https://aerag.ai"
+  },
+  "homepage": "https://aerag.ai/en/connect/",
+  "repository": "https://github.com/Aerag-AI/aerag-plugin",
+  "license": "Apache-2.0",
+  "extensions": {
+    "com.openai": {
+      "hooks": "./hooks/hooks.json",
+      "onboardingSkill": "./skills/aerag-setup/SKILL.md",
+      "interface": {
+        "displayName": "AERAG Plugin",
+        "shortDescription": "Company knowledge, shared tasks and agent coordination",
+        "longDescription": "Search AERAG with sources, manage the Agentboard and coordinate available agents. Review hooks before use. Enabling message hooks sends prompts and final replies to AERAG even when saving is off. Other clients can use direct tools.",
+        "developerName": "AERAG",
+        "category": "Productivity",
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "websiteURL": "https://aerag.ai",
+        "defaultPrompt": [
+          "Check my AERAG connection, board access and hook availability without writing anything.",
+          "Find our latest project decision in AERAG and cite the source.",
+          "Show the open cards for this project, grouped by priority."
+        ]
+      }
+    }
+  }
+}

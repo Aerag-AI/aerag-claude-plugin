@@ -1,0 +1,7 @@
+interface:
+  display_name: "AERAG Firmengedächtnis"
+  short_description: "Projektwissen und frühere Entscheidungen finden"
+  default_prompt: "Suche mit $aerag:aerag nach den bisherigen Entscheidungen für dieses Projekt und nenne die Belege."
+
+policy:
+  allow_implicit_invocation: true

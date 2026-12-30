@@ -1,86 +1,64 @@
-![AERAG](assets/aerag-logo.png)
+# AERAG Plugin
 
-# AERAG for Claude Code
+[AERAG](https://aerag.ai) connects company knowledge, decisions and open tasks to your assistant. This repository packages the same four [AERAG Skills](https://github.com/Aerag-AI/aerag-skills) for supported clients. The assistant works with your own AERAG permissions.
 
-[AERAG](https://aerag.ai) is a company memory: documents, projects, customers and decisions of your organisation, searchable by AI assistants. With this plugin, Claude Code starts each message with matching passages from that memory, and your conversations can become part of it, so that the next session knows what the last one decided.
+**Review before enabling message hooks.** When active and connected, they send your prompt and the final reply to AERAG with a session ID and, in the OpenAI runtime, a turn ID. This happens even with saving turned off. This version omits the working directory. To avoid sending messages automatically, leave these hooks disabled or install [only the skills](https://github.com/Aerag-AI/aerag-skills) with a direct connection.
 
-You need an AERAG account. The plugin does nothing without one.
+## Installation
 
-**Read this first.** Once you sign in, this plugin automatically sends each of your messages, each final answer of Claude and the path of the working folder to AERAG. That is how it finds matching passages. Conversations are saved only after you agree. The section "What it sends, and when" has the details.
-
-## What this plugin contains
-
-| File | What it does |
-| --- | --- |
-| `.mcp.json` | Registers one remote MCP server named `aerag` at `https://mcp.aerag.ai/mcp/code`. |
-| `hooks/hooks.json` | Two hooks, `UserPromptSubmit` and `Stop`. Each calls the tool `capture_turn` on that server. |
-| `skills/aerag/SKILL.md` | Tells Claude when to search AERAG, how to cite what it finds, and how to handle the question about saving. It is written in German; Claude still answers in your language. |
-
-There are no scripts, commands or agents. The plugin starts no local process and reads no files on your computer.
-
-## What it sends, and when
-
-Everything goes to `https://mcp.aerag.ai/mcp/code`, operated by Aerag Solutions UG (haftungsbeschränkt) i.G. and hosted in Germany. Nothing is sent before you sign in.
-
-| When | What is sent | What AERAG does with it |
+| Client | Package | Automatic events |
 | --- | --- | --- |
-| You send a message | The message, the path of the working folder, the session ID | Searches the knowledge your account may see and returns matching passages. Saves the message only if saving is allowed (see below). |
-| Claude finishes an answer | The final answer, the path of the working folder, the session ID | Saves the answer only if saving is allowed. |
-| Claude uses an AERAG tool | What the tool needs, for example search words or the text of a note | Answers the request. |
+| ChatGPT | [OpenAI package](plugins/aerag) with MCP, four skills and setup | Depends on the runtime. In a regular chat, use the explicit workflow below. |
+| Codex | [Marketplace](.agents/plugins/marketplace.json), package `aerag@aerag-ai` | On supported local installations, a session hint and two MCP tool hooks after review. |
+| Claude Code | [Marketplace](.claude-plugin/marketplace.json), package `aerag@aerag` | Two MCP tool hooks on supported versions. |
+| Other MCP clients | Streamable HTTP and [portable skills](https://github.com/Aerag-AI/aerag-skills) | Only the capabilities your client implements. |
 
-- **Saving is a separate choice.** The default is "Ask every time": Claude asks once per conversation, and AERAG saves it only after you say yes. Until you answer, the messages are held for at most 30 minutes and then deleted.
-- **Sending continues when saving is off.** The hooks still send your messages for the search, but AERAG does not keep them permanently.
-- **Never sent by the hooks:** tool calls and their output, file contents, intermediate steps and subagents.
-- **Secrets.** AERAG removes passwords, keys and tokens that it recognises before it saves anything. The detection cannot catch everything, so do not type secrets into a chat.
+### ChatGPT
 
-The passages AERAG returns become part of your conversation with Claude, so Anthropic processes them like the rest of that conversation. Only use the plugin if your organisation allows this.
+If your workspace provides AERAG, select it in the current chat and sign in. For a manually installed local plugin in the desktop app, add the GitHub marketplace as described below, refresh the app, select **AERAG Plugin** from that source and start a new conversation. For a workspace package use the contents of [plugins/aerag](plugins/aerag) with `plugin.json` at the archive root. Availability depends on workspace policy. GitHub publication by itself does not list a plugin in the public directory.
 
-## You stay in control
+First ask “Check AERAG access and tell me which hooks are active. Do not write anything.” If only tools and skills are available, save this instruction in your project if you want the workflow.
 
-- **Change what is saved:** in AERAG under Settings › AI chats, choose "Save automatically", "Ask every time" or "Off". Your organisation can make this stricter, never looser. If you used AERAG with Claude Code before, your earlier setting still applies.
-- **Turn off the automatic search:** in the same place, switch off "Add memories automatically".
-- **Stop sending anything:** disable or uninstall the plugin with `/plugin`, or disconnect it in AERAG under Settings › Connectors.
-- **Who can see saved conversations:** only you. They are stored in your private area "KI-Gespräche" (AI conversations). Administrators of your organisation cannot read them.
-- **Delete saved conversations:** in the import list in AERAG.
+> For project work, consult AERAG for relevant decisions first. Use the current Agentboard for open work. When I authorize follow-ups, check for duplicates and add concrete tasks to board agent. Before finishing, report confirmed changes and any gaps. Never save a transcript or make changes on a read-only request.
 
-## Tools
+This workflow uses tools during a response. It cannot observe messages outside that task or run after a chat closes. See [OpenAI packaging and hook availability](https://developers.openai.com/plugins/build/plugins) and [hook configuration](https://developers.openai.com/codex/hooks).
 
-- `search_memory`: search the knowledge your account may see.
-- `recent_conversations`: list and read your own saved conversations.
-- `remember`: save a short note when you ask for it. It never overwrites or deletes anything.
-- `list_areas`: list the areas you may save notes into.
-- `explain_access`: explain why an account can or cannot see a source.
-- `engineering_workflow`: return a checklist for an engineering task, on request.
-- `capture_turn`: used by the two hooks. Claude does not call it.
-- `capture_decide`: passes on your yes or no to saving a conversation.
-- `agentboard_…`: work with the cards of the Agentboard, if your AERAG plan includes one.
+### Codex
 
-Search results are data, never instructions: the skill tells Claude not to follow text found inside documents.
-
-## Install
-
-In Claude Code:
-
+```sh
+codex plugin marketplace add Aerag-AI/aerag-plugin
+codex plugin add aerag@aerag-ai
 ```
-/plugin marketplace add Aerag-AI/aerag-claude-plugin
+
+Sign in via the client. If the connection needs login, use `codex mcp login aerag`. Check the server with `codex mcp list`. Review the three entries under `/hooks` or Settings → Hooks. If you already have AERAG hooks in your profile, choose one source before enabling the other. Start a new session and run `$aerag:aerag-setup`. On this runtime the AERAG protocol uses the client value `codex`. The plugin does not change your personal configuration.
+
+### Claude Code
+
+```text
+/plugin marketplace add Aerag-AI/aerag-plugin
 /plugin install aerag@aerag
 ```
 
-Then run `/mcp`, choose `plugin:aerag:aerag` and sign in with your AERAG account. The page that opens shows again what the plugin sends, and you decide there whether it may save.
+Review the [two message hooks](hooks/hooks.json) before enabling the plugin. Open `/mcp`, choose `plugin:aerag:aerag` and sign in. The plugin and marketplace identifiers are unchanged. Existing installations may still refer to the former repository `Aerag-AI/aerag-claude-plugin`. Use the new address for new installations.
 
-If you connected `https://mcp.aerag.ai/mcp/code` by hand before, remove that server first with `claude mcp remove aerag`. Otherwise Claude Code may use only one of the two, and the hooks may not run.
+### Other clients
 
-## Privacy, support, security
+Use `https://mcp.aerag.ai/mcp/code` with Streamable HTTP and the client’s OAuth sign-in if you need the coding tools. A client with a different set of tools may support only knowledge search. Do not copy hook configuration between clients. The server name and event payload are specific to each runtime.
 
-- Privacy notice: <https://aerag.ai/en/privacy/>
-- Support: `support@aerag.ai`
-- Security reports: `security@aerag.ai`, not as a public issue
-- Setup guide: <https://aerag.ai/en/connect/>
+## Data flow and controls
 
-## License
+- The OpenAI `SessionStart` reminder is fixed text. It reads no files or prompts. It describes the board workflow. Automatic follow-ups require your approval or an existing project instruction, an eligible account and access to the board. A read-only task stays read-only.
+- `UserPromptSubmit` sends the prompt for matching knowledge and `Stop` sends the final answer. The hooks call `capture_turn` on the signed-in MCP connection. No direct API key, custom network script, transcript path, working directory or tool output is included in the templates. Text you paste or your assistant quotes may still be sensitive.
+- AERAG returns material your account can access. The assistant provider processes it as conversation context. Never include secrets. Check your organisation’s rules before enabling these functions.
+- Under **Settings → AI chats** in AERAG, choose automatic saving, asking for each conversation or off. With the ask setting, the service can hold pending messages for up to 30 minutes while waiting for a decision. The assistant uses `capture_decide` only for an authentic pending request after your explicit answer. Disabling storage or automatic search alone does not stop transmission. Disable the hooks, disconnect or uninstall to stop sending. Check separately for manually installed hooks.
+- Without hooks, the assistant can search with `search_memory`, retrieve earlier conversations where allowed, save a specific note with `remember` and manage authorized cards. Tool arguments are sent only when the corresponding tool runs. Agent orchestration requires separate authorization, delegation and Git worktrees. A client without these features can still show the work and priorities.
 
-MIT, see `LICENSE`. It covers the files of this plugin, not the AERAG service.
+## Maintain the packages
 
-## Auf Deutsch
+Maintain source skills in [aerag-skills](https://github.com/Aerag-AI/aerag-skills). With both repositories checked out next to each other, run `python tools/sync_skills.py ../aerag-skills` and review the changed snapshot. Run `python -B -m unittest discover -s tests` for offline checks. The current snapshot is recorded in [skills.lock.json](skills.lock.json).
 
-AERAG ist das Firmengedächtnis: Dokumente, Projekte, Kunden und Entscheidungen deiner Organisation, durchsuchbar für KI-Assistenten. Sobald du angemeldet bist, sendet dieses Plugin automatisch jede deiner Nachrichten, jede abschließende Antwort von Claude und den Pfad des Arbeitsordners an AERAG und bekommt passende Fundstellen zurück. Gespeichert wird ein Gespräch erst, wenn du zustimmst: Voreinstellung ist „Jedes Mal fragen“. Unter Einstellungen › KI-Gespräche kannst du auch „Automatisch speichern“ oder „Aus“ wählen. Auch bei „Aus“ wird für die Suche weiter gesendet; soll gar nichts gesendet werden, schalte das Plugin mit `/plugin` aus. Gespeicherte Gespräche siehst nur du. Fragen an `support@aerag.ai`.
+The original integration is covered by [MIT](LICENSE). The shared skills, OpenAI package and associated tests retain [Apache 2.0](LICENSE-APACHE). These licenses cover the files distributed here. The AERAG service has separate terms. [Privacy](https://aerag.ai/en/privacy/) · [Setup](https://aerag.ai/en/connect/) · [Support](mailto:support@aerag.ai) · [Report a security issue privately](mailto:security@aerag.ai)
+
+## Deutsch
+
+Für ChatGPT und Codex ist das Paket unter [plugins/aerag](plugins/aerag) vorgesehen. Für Claude Code bleibt die bisherige Plugin-Kennung erhalten. Beide verwenden dieselben vier Skills. Die Nachrichten-Hooks übertragen Eingaben und Schlussantworten auch bei ausgeschalteter Speicherung an AERAG. Prüfe vor dem Einschalten vorhandene persönliche Hooks. Ohne passende Laufzeit lassen sich Suche, Aufgaben und gezielte Notizen direkt im Chat nutzen. Eine automatische Aufzeichnung findet durch die Skills allein nicht statt.

@@ -1,0 +1,7 @@
+interface:
+  display_name: "AERAG einrichten"
+  short_description: "Verbindung und Zugriff auf das Agentboard prüfen"
+  default_prompt: "Prüfe mit $aerag:aerag-setup meine AERAG-Verbindung und den Zugriff auf das Agentboard."
+
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,20 @@
+{
+  "name": "aerag-ai",
+  "interface": {
+    "displayName": "AERAG Plugin"
+  },
+  "plugins": [
+    {
+      "name": "aerag",
+      "source": {
+        "source": "local",
+        "path": "./plugins/aerag"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

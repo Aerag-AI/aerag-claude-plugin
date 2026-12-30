@@ -11,11 +11,10 @@
               "client": "claude-code",
               "event": "UserPromptSubmit",
               "session_id": "${session_id}",
-              "text": "${prompt}",
-              "cwd": "${cwd}"
+              "text": "${prompt}"
             },
             "timeout": 30,
-            "statusMessage": "Sending to AERAG…"
+            "statusMessage": "Sending prompt to AERAG…"
           }
         ]
       }
@@ -31,11 +30,10 @@
               "client": "claude-code",
               "event": "Stop",
               "session_id": "${session_id}",
-              "text": "${last_assistant_message}",
-              "cwd": "${cwd}"
+              "text": "${last_assistant_message}"
             },
             "timeout": 30,
-            "statusMessage": "Sending to AERAG…"
+            "statusMessage": "Sending final reply to AERAG…"
           }
         ]
       }

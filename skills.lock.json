@@ -1,0 +1,15 @@
+{
+  "source": "https://github.com/Aerag-AI/aerag-skills",
+  "revision": "3670f5e1308c1e635b14bb3fc75a96c90efa468d",
+  "sha256": {
+    "skills/aerag-setup/SKILL.md": "425a10949f63aa952a8fb3b1b81b6d2685f6f0da466fb813e6d4ba2fd8c034f7",
+    "skills/aerag-setup/agents/openai.yaml": "9b5889965251636e7060085c93a0dd205739798a10be3fb5e59670d2d369980e",
+    "skills/aerag/SKILL.md": "bdf9219a13ff96d72243b9bb20877013ebc2b597636cc6398f14a9d474fbdc64",
+    "skills/aerag/agents/openai.yaml": "3c51e88ab4a5c9259ef814491f6cb700bc2a3ec02b1706272f04ca106ef26e20",
+    "skills/agentboard/SKILL.md": "88d1ca122d6c57fc55b375a74dc3ac7e1efa340fe8b225c32cbd80a9db21e55a",
+    "skills/agentboard/agents/openai.yaml": "abccbfc38a7a7c0618eed0576feb2e1f54d6ea80fb6bedb53c90c5248fe7cb7d",
+    "skills/orchestrator/SKILL.md": "1991f6c7dfd25e04645c83c4138e0d34ec0a63411e2e8aa8ba5bd970b640d116",
+    "skills/orchestrator/agents/openai.yaml": "d38a88fba9d2cf1178c38b7f88a24aa9ea0ecc05d2922f82e3caf0b91b242b72",
+    "skills/orchestrator/references/auftrag.md": "e0fb25db67d576b3f7645aaaf8f938558ff214552f538e25be5f5656f655dcc0"
+  }
+}

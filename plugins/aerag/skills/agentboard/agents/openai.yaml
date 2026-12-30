@@ -1,0 +1,7 @@
+interface:
+  display_name: "AERAG Agentboard"
+  short_description: "Offene Punkte anzeigen, vormerken und bearbeiten"
+  default_prompt: "Zeige mir mit $aerag:agentboard die offenen Punkte im aktuellen Projekt nach Priorität."
+
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,9 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "aerag": {
+      "type": "streamable-http",
+      "url": "https://mcp.aerag.ai/mcp/code"
+    }
+  }
+}

@@ -1,0 +1,7 @@
+interface:
+  display_name: "AERAG Orchestrator"
+  short_description: "Offene Punkte mit mehreren Agenten abarbeiten"
+  default_prompt: "Nutze $aerag:orchestrator, um die offenen Karten dieses Projekts mit mehreren Agenten zu bearbeiten und die Ergebnisse zu prüfen."
+
+policy:
+  allow_implicit_invocation: true
